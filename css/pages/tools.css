@@ -1,0 +1,19 @@
+/* ==========================================================================
+   Stash - css/pages/tools.css
+   Tools page: a segmented tab control and one tool panel at a time (js/tools.js).
+   ========================================================================== */
+.tools-bar{display:flex;justify-content:center;padding-bottom:28px}
+.tool-window{max-width:720px;margin:0 auto 96px;border:2px solid var(--chunk);box-shadow:8px 8px 0 var(--orange)}   /* you work inside this window, so it is chunky */
+.tool-body{padding:32px}
+.tool-body h2{font-size:26px}
+.tool-copy{margin:8px 0 24px;color:var(--muted)}
+[data-panel]:not([hidden]){animation:drop .3s ease}
+.dropzone{display:grid;justify-items:center;gap:6px;padding:40px 16px;text-align:center;color:var(--muted);background:var(--surface-2);border:2px dashed var(--chunk);border-radius:16px;cursor:pointer}
+.dropzone b{color:var(--text)}
+.dropzone:hover{border-color:var(--orange);background:var(--orange-wash)}
+.file-list{list-style:none;display:grid;gap:8px;margin:14px 0 0;padding:0;font-size:14px}
+.file-list li{padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+.tool-body .btn{margin-top:20px}
+.tool-output{display:none;margin-top:20px;padding:12px 16px;font-family:var(--mono);font-size:18px;color:#fff;background:var(--dark);border-radius:12px;overflow-wrap:anywhere;animation:drop .3s ease}
+.tool-note{margin-top:16px;font-size:14px;color:var(--muted)}
+.tool-note a{font-weight:500;color:var(--orange-text);text-decoration:underline;text-underline-offset:3px}

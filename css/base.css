@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Stash - css/base.css
+   Design tokens (light and dark themes), reset, typography and small utilities.
+   Accent: orange #FF4D2E. Everything else is a token below, so the dark theme only
+   has to redefine these variables.
+   ========================================================================== */
+:root{
+  /* Surfaces and text */
+  --bg:#F6F5F1; --surface:#fff; --surface-2:#FAF9F6; --surface-3:#ECEAE3;
+  --text:#0E0E0E; --muted:#6B6963; --line:#E5E3DC; --line-strong:#CFCCC2;
+  --header-bg:rgba(246,245,241,.82);
+  /* "Chunky" colour: borders and hard shadows on things you can click */
+  --chunk:#0E0E0E;
+  /* Solid dark surfaces (closing panel, featured plan, dark bands) and the primary button */
+  --dark:#0E0E0E; --band-dark:#0E0E0E; --btn:#0E0E0E; --btn-text:#fff;
+  /* Accent */
+  --orange:#FF4D2E; --orange-text:#C2310F; --orange-tint:#FFEDE7; --orange-line:#FFD3C6; --orange-wash:#FFF8F5;
+  --radius:14px; --radius-lg:22px;
+  --font:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'Geist Mono',ui-monospace,Menlo,monospace;
+  --shadow-sm:0 1px 2px rgba(14,14,14,.05);
+  --shadow-md:0 1px 2px rgba(14,14,14,.04),0 12px 32px -12px rgba(14,14,14,.14);
+  --shadow-lg:0 2px 4px rgba(14,14,14,.04),0 40px 80px -32px rgba(14,14,14,.32);
+  color-scheme:light;
+}
+
+/* ---------- Dark theme: set by the toggle in the header (js/main.js) on <html data-theme="dark"> ---------- */
+:root[data-theme="dark"]{
+  --bg:#0C0C0B; --surface:#171715; --surface-2:#1E1E1B; --surface-3:#2A2A27;
+  --text:#F2F1EC; --muted:#A19E94; --line:#2D2D29; --line-strong:#46463F;
+  --header-bg:rgba(12,12,11,.8);
+  --chunk:#F2F1EC;
+  --dark:#1F1F1C; --band-dark:#151513; --btn:#F2F1EC; --btn-text:#0E0E0E;
+  --orange-text:#FF7A5C; --orange-tint:rgba(255,77,46,.16); --orange-line:rgba(255,77,46,.4); --orange-wash:rgba(255,77,46,.07);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow-md:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 40px 80px -32px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+/* ---------- Dark bands: a section with class "is-dark" switches to the dark tokens, in either theme ---------- */
+.is-dark{
+  --text:#F2F1EC; --muted:#A8A59C; --line:#2E2E2A; --line-strong:#44443F;
+  --surface:#1B1B19; --surface-2:#232321; --surface-3:#2C2C29; --chunk:#F2F1EC;
+  --orange-text:#FF7A5C; --orange-tint:rgba(255,77,46,.16); --orange-line:rgba(255,77,46,.4); --orange-wash:rgba(255,77,46,.07);
+  --btn:#F2F1EC; --btn-text:#0E0E0E; --dark:#262623;
+  color:var(--text);background:var(--band-dark);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul{margin:0}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.03em;line-height:1.1}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* ---------- Layout helpers ---------- */
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+.section{padding:96px 0}
+.section--tight{padding:56px 0}
+.section-head{max-width:640px;margin-bottom:48px}
+.section-head--center{margin-left:auto;margin-right:auto;text-align:center}
+.section-head--center .lead{margin-left:auto;margin-right:auto}
+
+/* ---------- Coloured sections, so you can tell where one ends and the next begins ---------- */
+.section--surface,.band--surface{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section--tint{background:var(--orange-wash);border-top:1px solid var(--orange-line);border-bottom:1px solid var(--orange-line)}
+
+/* ---------- Type ---------- */
+.display{font-size:clamp(40px,6vw,68px);letter-spacing:-.045em;line-height:1.02}
+.title{font-size:clamp(30px,4vw,44px)}
+.lead{margin-top:16px;max-width:560px;font-size:18px;color:var(--muted)}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-text)}
+.eyebrow:before{content:"";flex:none;width:22px;height:3px;background:var(--orange);border-radius:2px}   /* small orange bar marks the start of a section */
+.section-head--center .eyebrow{justify-content:center}
+.muted{color:var(--muted)}
+/* Gradient text. The padding stops the last letter and the descender of "y" from being cut off
+   (tight letter-spacing makes the text box narrower than the glyphs); the negative margin cancels the extra space. */
+.grad{display:inline-block;padding:.04em .12em .14em 0;margin:-.04em -.12em -.14em 0;background:linear-gradient(90deg,#FF4D2E,#FF8A3D);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mono{font-family:var(--mono)}
+.visually-hidden{position:absolute;width:1px;height:1px;opacity:0}
+
+/* ---------- Safety net: nothing inside a page may create sideways scrolling.
+   "clip" (unlike "hidden") keeps sticky elements such as the FAQ answer card working. ---------- */
+main{overflow-x:hidden;overflow-x:clip}
+.pill{max-width:100%}

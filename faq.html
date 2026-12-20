@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  Stash - faq.html
+  Styles:  css/base, layout, components, animations + css/pages/faq.css
+  Scripts: js/main.js + js/faq.js
+  Everything is styled by classes. Find a class in css/. Colours and sizes live in css/base.css (:root).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | Stash</title>
+<meta name="description" content="Answers about WiFi sharing, expiring links, file limits and passwords.">
+
+<!-- Font: Geist (text) and Geist Mono (links and code) -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Styles, loaded in this order: base, site layout, components, animations, then this page only -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/pages/faq.css">
+
+<!-- Adds a "js" class so .reveal elements can start hidden. Must run before the page paints. -->
+<script>(function(){var r=document.documentElement;r.className+=' js';try{var t=localStorage.getItem('stash-theme');if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)r.setAttribute('data-theme',t)}catch(e){}})()</script>
+</head>
+<body>
+<!-- SITE HEADER: logo, a "Try it free" button and the Menu button. The menu links live in the panel below -->
+<header class="site-header">
+<div class="container header-inner">
+<a href="index.html" class="logo"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Stash</a>
+<div class="header-actions"><a href="tools.html" class="btn btn--primary btn--sm header-cta">Try it free</a><button id="themeBtn" class="icon-button" aria-label="Switch to dark mode"><svg class="ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg><svg class="ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button id="menuBtn" class="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="burger"><i></i><i></i><i></i></span></button></div>
+</div>
+<nav id="menu" class="menu-panel" hidden><div class="container menu-grid"><a href="index.html" class="menu-link"><span class="menu-link-title">Home</span><span class="menu-link-desc">Back to the start</span></a><a href="tools.html" class="menu-link"><span class="menu-link-title">Tools</span><span class="menu-link-desc">WiFi, short links, file links</span></a><a href="how-it-works.html" class="menu-link"><span class="menu-link-title">How it works</span><span class="menu-link-desc">What happens behind the scenes</span></a><a href="pricing.html" class="menu-link"><span class="menu-link-title">Pricing</span><span class="menu-link-desc">Free to start</span></a><a href="faq.html" class="menu-link menu-link--active" aria-current="page"><span class="menu-link-title">FAQ</span><span class="menu-link-desc">Quick answers</span></a><a href="about.html" class="menu-link"><span class="menu-link-title">About</span><span class="menu-link-desc">Why Stash exists</span></a></div></nav>
+</header>
+
+<main id="faq">
+<!-- PAGE HEADER -->
+<section class="page-header"><div class="container reveal"><h1 class="display">Questions, answered.</h1><p class="lead">The short version of everything people ask before sending their first link.</p></div></section>
+
+<!-- FIND AN ANSWER: search, pick a topic, pick a question. On desktop the answer shows beside the list, so no scrolling (js/faq.js) -->
+<div class="container reveal">
+<div class="faq-tools">
+<div class="faq-search"><label for="fsearch" class="visually-hidden">Search the FAQ</label><input id="fsearch" type="search" class="input" placeholder="Search all questions, for example &quot;password&quot;"></div>
+<div class="topics" role="group" aria-label="Choose a topic"><button class="topic is-active" data-cat="wifi"><span class="icon-box"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M8.5 16.5a5 5 0 017 0M12 20h.01"/></svg></span><span>WiFi sharing<small>6 questions</small></span></button><button class="topic" data-cat="links"><span class="icon-box"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg></span><span>Links<small>3 questions</small></span></button><button class="topic" data-cat="files"><span class="icon-box"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5"/></svg></span><span>Files and storage<small>5 questions</small></span></button></div>
+</div>
+<div class="faq-list">
+<div class="faq-item is-open" data-cat="wifi"><button class="faq-q" aria-expanded="true" aria-controls="a0"><span>How does WiFi sharing work?</span></button><div class="faq-a" id="a0"><h3 class="faq-a-title">How does WiFi sharing work?</h3><p>Open Stash on two devices on the same WiFi. They find each other, and files go straight from one device to the other.</p><a class="faq-more" href="how-it-works.html#works-wifi">How WiFi sharing works &rarr;</a></div></div><div class="faq-item" data-cat="wifi"><button class="faq-q" aria-expanded="false" aria-controls="a1"><span>Do I need an account to share over WiFi?</span></button><div class="faq-a" id="a1"><h3 class="faq-a-title">Do I need an account to share over WiFi?</h3><p>No. Just be on the same network. No signup and no app to install.</p><a class="faq-more" href="how-it-works.html#works-wifi">How WiFi sharing works &rarr;</a></div></div><div class="faq-item" data-cat="wifi"><button class="faq-q" aria-expanded="false" aria-controls="a2"><span>Does it work between iPhone and Android?</span></button><div class="faq-a" id="a2"><h3 class="faq-a-title">Does it work between iPhone and Android?</h3><p>Yes. Any device with a modern browser works: iPhone, Android, Mac, Windows, and Linux.</p><a class="faq-more" href="how-it-works.html#works-wifi">How WiFi sharing works &rarr;</a></div></div><div class="faq-item" data-cat="wifi"><button class="faq-q" aria-expanded="false" aria-controls="a3"><span>Is there a size limit over WiFi?</span></button><div class="faq-a" id="a3"><h3 class="faq-a-title">Is there a size limit over WiFi?</h3><p>No. Files never touch our servers, so there is nothing to cap.</p><a class="faq-more" href="how-it-works.html#works-wifi">How WiFi sharing works &rarr;</a></div></div><div class="faq-item" data-cat="wifi"><button class="faq-q" aria-expanded="false" aria-controls="a4"><span>What if my devices cannot see each other?</span></button><div class="faq-a" id="a4"><h3 class="faq-a-title">What if my devices cannot see each other?</h3><p>Some guest and public networks block devices from talking to each other. In that case, connect with a code or QR scan instead.</p><a class="faq-more" href="how-it-works.html#works-wifi">How WiFi sharing works &rarr;</a></div></div><div class="faq-item" data-cat="wifi"><button class="faq-q" aria-expanded="false" aria-controls="a5"><span>Do I need an account?</span></button><div class="faq-a" id="a5"><h3 class="faq-a-title">Do I need an account?</h3><p>WiFi sharing needs no account. Uploading a cloud link does. Anyone with your link can download without signing up, unless you add a password.</p><a class="faq-more" href="how-it-works.html#works-wifi">How WiFi sharing works &rarr;</a></div></div><div class="faq-item" data-cat="links"><button class="faq-q" aria-expanded="false" aria-controls="a6"><span>Does Stash shorten links?</span></button><div class="faq-a" id="a6"><h3 class="faq-a-title">Does Stash shorten links?</h3><p>Yes. Every share link is short, and you can shorten any long link on its own.</p><a class="faq-more" href="how-it-works.html#works-links">How short links work &rarr;</a></div></div><div class="faq-item" data-cat="links"><button class="faq-q" aria-expanded="false" aria-controls="a7"><span>How do expiring links work?</span></button><div class="faq-a" id="a7"><h3 class="faq-a-title">How do expiring links work?</h3><p>You choose how long a link lives when you create it. Once that time is up, the link stops working and the file is removed from storage.</p><a class="faq-more" href="how-it-works.html#works-links">How short links work &rarr;</a></div></div><div class="faq-item" data-cat="links"><button class="faq-q" aria-expanded="false" aria-controls="a8"><span>What happens when a link expires?</span></button><div class="faq-a" id="a8"><h3 class="faq-a-title">What happens when a link expires?</h3><p>Anyone who opens it sees a clear &ldquo;this link has expired&rdquo; page. The file itself is deleted, so there is nothing left to find.</p><a class="faq-more" href="how-it-works.html#works-links">How short links work &rarr;</a></div></div><div class="faq-item" data-cat="files"><button class="faq-q" aria-expanded="false" aria-controls="a9"><span>Is there a size limit for cloud links?</span></button><div class="faq-a" id="a9"><h3 class="faq-a-title">Is there a size limit for cloud links?</h3><p>For cloud links, Free handles files up to 100 MB and Pro up to 3 GB. WiFi transfers have no limit.</p><a class="faq-more" href="how-it-works.html#works-files">How file links work &rarr;</a></div></div><div class="faq-item" data-cat="files"><button class="faq-q" aria-expanded="false" aria-controls="a10"><span>Can I protect a file with a password?</span></button><div class="faq-a" id="a10"><h3 class="faq-a-title">Can I protect a file with a password?</h3><p>Yes. Add a password when you create the link and anyone opening it will be asked for it first. You can also cap how many times a file can be downloaded.</p><a class="faq-more" href="how-it-works.html#works-files">How file links work &rarr;</a></div></div><div class="faq-item" data-cat="files"><button class="faq-q" aria-expanded="false" aria-controls="a11"><span>Can I see who downloaded my file?</span></button><div class="faq-a" id="a11"><h3 class="faq-a-title">Can I see who downloaded my file?</h3><p>You can see when and roughly where each download happened, plus a running total. Stash shows download activity, not people.</p><a class="faq-more" href="how-it-works.html#works-files">How file links work &rarr;</a></div></div><div class="faq-item" data-cat="files"><button class="faq-q" aria-expanded="false" aria-controls="a12"><span>Where are my files stored?</span></button><div class="faq-a" id="a12"><h3 class="faq-a-title">Where are my files stored?</h3><p>On Cloudflare R2 object storage, and delivered through Cloudflare&rsquo;s network so downloads stay quick.</p><a class="faq-more" href="how-it-works.html#works-files">How file links work &rarr;</a></div></div><div class="faq-item" data-cat="files"><button class="faq-q" aria-expanded="false" aria-controls="a13"><span>Can I delete a file early?</span></button><div class="faq-a" id="a13"><h3 class="faq-a-title">Can I delete a file early?</h3><p>Any time. Delete it from your dashboard and the link stops working immediately.</p><a class="faq-more" href="how-it-works.html#works-files">How file links work &rarr;</a></div></div>
+<p id="fnone" class="muted faq-none" hidden>No matches. Try another word.</p>
+</div></div>
+
+<!-- LIVE DEMO: a link expiring -->
+<div class="container reveal"><div class="demo-wrap"><div class="card demo-link" aria-hidden="true"><div class="demo-link-top"><span class="icon-box icon-box--orange"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg></span><div><b>Live link demo</b><small id="cdnote">This demo link is live.</small></div><span id="cdl" class="demo-link-time">00:59</span></div><div class="progress progress--smooth"><i id="cdbar"></i></div></div></div></div>
+
+<!-- STILL STUCK? -->
+<div class="container reveal"><div class="card contact"><h2 class="title">Still stuck?</h2><p>Send us a note and we will point you in the right direction.</p><a href="about.html#contact" class="btn btn--primary">Contact us</a></div></div>
+</main>
+
+<!-- FOOTER: shared on every page -->
+<footer class="site-footer"><div class="container">
+<div class="footer-top">
+<div class="footer-brand"><a href="index.html" class="logo"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Stash</a><p>Move files between your devices, or share a link that expires. No account needed over WiFi.</p></div>
+<div class="footer-cols">
+<div class="footer-col"><h4>Product</h4><a href="tools.html">Tools</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a></div>
+<div class="footer-col"><h4>Company</h4><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="about.html#contact">Contact</a></div>
+</div></div>
+<div class="footer-bottom"><span>&copy; 2026 Stash. Built on Cloudflare.</span><span>Your files stay yours.</span></div>
+</div></footer>
+
+<!-- BACK TO TOP button: shown after scrolling down (js/main.js) -->
+<button id="toTop" class="to-top" aria-label="Back to top"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></button>
+
+<!-- SCRIPTS (at the end so the page appears first) -->
+<script src="js/main.js"></script>
+<script src="js/faq.js"></script>
+</body>
+</html>

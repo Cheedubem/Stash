@@ -1,0 +1,102 @@
+<!doctype html>
+<!--
+  Stash - tools.html
+  Styles:  css/base, layout, components, animations + css/pages/tools.css
+  Scripts: js/main.js + js/tools.js
+  Everything is styled by classes. Find a class in css/. Colours and sizes live in css/base.css (:root).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools | Stash</title>
+<meta name="description" content="Pick a tool: WiFi transfer, link shortener or file links.">
+
+<!-- Font: Geist (text) and Geist Mono (links and code) -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Styles, loaded in this order: base, site layout, components, animations, then this page only -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/pages/tools.css">
+
+<!-- Adds a "js" class so .reveal elements can start hidden. Must run before the page paints. -->
+<script>(function(){var r=document.documentElement;r.className+=' js';try{var t=localStorage.getItem('stash-theme');if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)r.setAttribute('data-theme',t)}catch(e){}})()</script>
+</head>
+<body>
+<!-- SITE HEADER: logo, a "Try it free" button and the Menu button. The menu links live in the panel below -->
+<header class="site-header">
+<div class="container header-inner">
+<a href="index.html" class="logo"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Stash</a>
+<div class="header-actions"><a href="tools.html" class="btn btn--primary btn--sm header-cta">Try it free</a><button id="themeBtn" class="icon-button" aria-label="Switch to dark mode"><svg class="ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg><svg class="ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button id="menuBtn" class="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="burger"><i></i><i></i><i></i></span></button></div>
+</div>
+<nav id="menu" class="menu-panel" hidden><div class="container menu-grid"><a href="index.html" class="menu-link"><span class="menu-link-title">Home</span><span class="menu-link-desc">Back to the start</span></a><a href="tools.html" class="menu-link menu-link--active" aria-current="page"><span class="menu-link-title">Tools</span><span class="menu-link-desc">WiFi, short links, file links</span></a><a href="how-it-works.html" class="menu-link"><span class="menu-link-title">How it works</span><span class="menu-link-desc">What happens behind the scenes</span></a><a href="pricing.html" class="menu-link"><span class="menu-link-title">Pricing</span><span class="menu-link-desc">Free to start</span></a><a href="faq.html" class="menu-link"><span class="menu-link-title">FAQ</span><span class="menu-link-desc">Quick answers</span></a><a href="about.html" class="menu-link"><span class="menu-link-title">About</span><span class="menu-link-desc">Why Stash exists</span></a></div></nav>
+</header>
+
+<main id="tools">
+<!-- PAGE HEADER -->
+<section class="page-header"><div class="container reveal"><h1 class="display">Pick a tool.</h1><p class="lead">Three ways to move things around. Choose one and go.</p></div></section>
+<!-- TOOL TABS + ACTIVE TOOL (js/tools.js). These are demos: nothing is saved yet -->
+<div class="container reveal">
+<div class="tools-bar"><div class="segmented" role="group" aria-label="Choose a tool"><button data-tool="wifi" aria-pressed="true">WiFi transfer</button><button data-tool="short" aria-pressed="false">Link shortener</button><button data-tool="share" aria-pressed="false">File links</button></div></div>
+<div class="window tool-window"><div class="window-bar"><i></i><i></i><i></i><span class="window-title">Stash tools</span></div><div class="tool-body">
+
+<!-- Tool 1: WiFi transfer -->
+<div data-panel="wifi">
+<h2>WiFi transfer</h2><p class="tool-copy">Choose files, then pick a device on your WiFi. No account, no size limit.</p>
+<label for="wfile" class="dropzone"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><b>Drop files here or tap to choose</b><span>Any size, any type. Nothing is stored.</span></label>
+<input id="wfile" type="file" multiple class="visually-hidden">
+<ul id="wlist" class="file-list"></ul>
+<button id="wsend" class="btn btn--primary">Send to a device</button>
+<p id="wnote" class="tool-note" aria-live="polite">Devices on your WiFi will show up here. <a href="how-it-works.html#works-wifi">How WiFi sharing works</a></p>
+</div>
+
+<!-- Tool 2: Link shortener -->
+<div data-panel="short" hidden>
+<h2>Link shortener</h2><p class="tool-copy">Paste a long link and get a short one you can share anywhere.</p>
+<label for="tsurl" class="label label--first">Your link</label>
+<input id="tsurl" type="url" class="input" placeholder="https://example.com/a-very-long-link">
+<button id="tsbtn" class="btn btn--primary">Shorten it</button>
+<div id="tsout" class="tool-output" aria-live="polite"></div>
+<p class="tool-note">Preview: links go live with the sharing service.</p>
+</div>
+
+<!-- Tool 3: File links -->
+<div data-panel="share" hidden>
+<h2>Share a file link</h2><p class="tool-copy">Upload a file, choose how long the link lives, and send it.</p>
+<label for="tfile" class="label label--first">File</label>
+<input id="tfile" type="file" class="input input--file">
+<label for="texp" class="label">Link expires after</label>
+<select id="texp" class="input"><option>1 hour</option><option selected>24 hours</option><option>7 days</option></select>
+<label class="check-field"><input id="tpw" type="checkbox"> Require a password</label>
+<button id="tlbtn" class="btn btn--primary">Create link</button>
+<div id="tlout" class="tool-output" aria-live="polite"></div>
+<p class="tool-note">Preview: links go live with the sharing service.</p>
+</div>
+
+</div></div></div>
+<!-- GOOD TO KNOW -->
+<section class="section is-dark"><div class="container reveal"><div class="section-head"><p class="eyebrow">Good to know</p><h2 class="title">Before you start.</h2><p class="lead">A few things worth knowing before you pick a tool.</p></div><div class="info-grid stagger"><div class="card info"><span class="icon-box icon-box--orange"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M8.5 16.5a5 5 0 017 0M12 20h.01"/></svg></span><h3>WiFi is only for WiFi transfer</h3><p>Short links and file links work from anywhere. Device-to-device sending needs both devices on the same network.</p></div><div class="card info"><span class="icon-box icon-box--orange"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg></span><h3>Links expire</h3><p>Every file link has a lifetime. When it ends, the file is deleted.</p></div><div class="card info"><span class="icon-box icon-box--orange"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><h3>No account to start</h3><p>WiFi sharing and short links need no signup.</p></div></div></div></section>
+</main>
+
+<!-- FOOTER: shared on every page -->
+<footer class="site-footer"><div class="container">
+<div class="footer-top">
+<div class="footer-brand"><a href="index.html" class="logo"><span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>Stash</a><p>Move files between your devices, or share a link that expires. No account needed over WiFi.</p></div>
+<div class="footer-cols">
+<div class="footer-col"><h4>Product</h4><a href="tools.html">Tools</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a></div>
+<div class="footer-col"><h4>Company</h4><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="about.html#contact">Contact</a></div>
+</div></div>
+<div class="footer-bottom"><span>&copy; 2026 Stash. Built on Cloudflare.</span><span>Your files stay yours.</span></div>
+</div></footer>
+
+<!-- BACK TO TOP button: shown after scrolling down (js/main.js) -->
+<button id="toTop" class="to-top" aria-label="Back to top"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></button>
+
+<!-- SCRIPTS (at the end so the page appears first) -->
+<script src="js/main.js"></script>
+<script src="js/tools.js"></script>
+</body>
+</html>

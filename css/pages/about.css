@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Stash - css/pages/about.css
+   About page: principles, short-link demo window, contact card.
+   ========================================================================== */
+.principles{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.principle{padding:28px}
+.principle h3{margin:16px 0 8px;font-size:20px}
+.principle p{color:var(--muted)}
+.demo{display:grid;gap:40px;align-items:center}
+@media (min-width:860px){.demo{grid-template-columns:1fr 1fr;gap:72px}}
+.demo-body{display:grid;gap:12px;padding:28px}
+.demo-out{min-height:44px;padding:10px 14px;font-family:var(--mono);font-size:18px;color:#fff;background:var(--dark);border-radius:12px}
+
+
+/* ---------- Roadmap and planned stack ---------- */
+.roadmap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.road{padding:28px}
+.road h3{margin:14px 0 8px;font-size:20px}
+.road p{color:var(--muted)}
+.stack{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px}
+.stack .muted{margin-right:6px;font-size:14px}

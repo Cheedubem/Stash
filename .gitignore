@@ -1,0 +1,9 @@
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Node and Cloudflare tooling (for when the backend arrives)
+node_modules/
+.wrangler/
+.dev.vars
+.env

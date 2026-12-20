@@ -1,0 +1,54 @@
+/* ==========================================================================
+   Stash - css/layout.css
+   Site chrome shared by every page: header, menu panel, footer, back-to-top button.
+   ========================================================================== */
+
+/* ---------- Header (sticky, frosted) ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:var(--header-bg);border-bottom:1px solid var(--line);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:700;letter-spacing:-.04em}
+.logo-mark{display:grid;place-items:center;width:28px;height:28px;color:var(--btn-text);background:var(--btn);border-radius:8px}
+.header-actions{display:flex;align-items:center;gap:12px}
+.header-cta{display:none}
+@media (min-width:640px){.header-cta{display:inline-flex}}
+
+/* Square icon buttons: theme toggle and hamburger. Chunky border = you can click it. */
+.icon-button,.menu-button{display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--text);background:var(--surface);border:2px solid var(--chunk);border-radius:12px;box-shadow:2px 2px 0 var(--chunk);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.icon-button:hover,.menu-button:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--chunk)}
+.icon-button .ic-sun{display:none}
+:root[data-theme="dark"] .icon-button .ic-moon{display:none}
+:root[data-theme="dark"] .icon-button .ic-sun{display:block}
+
+/* Hamburger: three lines that turn into an X while the menu is open */
+.burger{position:relative;display:block;width:18px;height:14px}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--text);border-radius:2px;transition:transform .2s,opacity .2s}
+.burger i:nth-child(1){top:0}
+.burger i:nth-child(2){top:6px}
+.burger i:nth-child(3){top:12px}
+.menu-button[aria-expanded="true"] .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-button[aria-expanded="true"] .burger i:nth-child(2){opacity:0}
+.menu-button[aria-expanded="true"] .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- Menu panel (opened by js/main.js) ---------- */
+.menu-panel{background:var(--surface);border-top:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.35);animation:drop .25s ease}
+.menu-grid{display:grid;gap:4px;padding-top:16px;padding-bottom:24px}
+@media (min-width:760px){.menu-grid{grid-template-columns:repeat(3,1fr);gap:8px}}
+.menu-link{display:grid;gap:2px;padding:12px 14px;border-radius:12px}
+.menu-link:hover{background:var(--surface-2)}
+.menu-link-title{font-weight:600;letter-spacing:-.01em}
+.menu-link-desc{font-size:14px;color:var(--muted)}
+.menu-link--active .menu-link-title{color:var(--orange-text)}
+
+/* ---------- Footer ---------- */
+.site-footer{padding:64px 0 32px;background:var(--surface);border-top:1px solid var(--line)}
+.footer-top{display:flex;flex-wrap:wrap;gap:40px 80px;justify-content:space-between}
+.footer-brand{max-width:320px}
+.footer-brand p{margin-top:14px;font-size:15px;color:var(--muted)}
+.footer-cols{display:flex;flex-wrap:wrap;gap:32px 72px}
+.footer-col h4{margin-bottom:12px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.footer-col a{display:block;padding:4px 0;font-size:15px}
+.footer-col a:hover{color:var(--orange-text)}
+.footer-bottom{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:48px;padding-top:24px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* ---------- Back to top ---------- */
+.to-top{display:none;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;place-items:center;padding:0;color:#0E0E0E;background:var(--orange);border:2px solid var(--chunk);border-radius:12px;box-shadow:3px 3px 0 var(--chunk);cursor:pointer}

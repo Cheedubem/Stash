@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Stash - css/animations.css
+   Every animation lives here: scroll reveal, staggered cards, drop-ins, scanning pulse.
+   ========================================================================== */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,77,46,.5)}100%{box-shadow:0 0 0 10px rgba(255,77,46,0)}}
+
+/* The "js" class is added to <html> by a tiny script in each page's <head>.
+   Elements with .reveal start hidden; js/main.js adds .in when they scroll into view. */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* Children of a revealed grid pop in one after another */
+.js .reveal.in .stagger>*{animation:rise .6s ease backwards}
+.stagger>:nth-child(2){animation-delay:.08s!important}
+.stagger>:nth-child(3){animation-delay:.16s!important}
+.stagger>:nth-child(4){animation-delay:.24s!important}
+.stagger>:nth-child(5){animation-delay:.32s!important}
+
+/* Page load */
+main{animation:fadein .4s ease}
+.hero-copy>*{animation:rise .7s ease backwards}
+.hero-copy>:nth-child(2){animation-delay:.08s}
+.hero-copy>:nth-child(3){animation-delay:.16s}
+.hero-copy>:nth-child(4){animation-delay:.24s}
+
+/* Pulsing "scanning" dot */
+.scan-dot{animation:ping 1.6s ease-out infinite}
+
+/* ---------- Extra motion (added with the second content pass) ---------- */
+@keyframes drift{to{transform:translate3d(36px,12px,0)}}
+@keyframes drain{from{transform:scaleX(.95)}to{transform:scaleX(.1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes toast{0%,50%{opacity:0;transform:translateY(12px)}56%,86%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes travel-x{from{left:0;opacity:0}15%{opacity:1}85%{opacity:1}to{left:calc(100% - 10px);opacity:0}}
+@keyframes travel-y{from{top:0;opacity:0}15%{opacity:1}85%{opacity:1}to{top:calc(100% - 10px);opacity:0}}
+@keyframes grow{from{transform:scaleY(0)}}
+.progress--drain>i{animation:drain 8s linear infinite}              /* an expiring link slowly running out */
+.js .spark-line{stroke-dasharray:1;stroke-dashoffset:1}              /* the stats line draws itself when revealed */
+.js .reveal.in .spark-line{animation:draw 1.6s ease .2s forwards}
+.js .reveal.in .bars i{animation:grow .8s ease backwards}            /* dashboard bars grow up */
+.bars i:nth-child(2){animation-delay:.06s!important}
+.bars i:nth-child(3){animation-delay:.12s!important}
+.bars i:nth-child(4){animation-delay:.18s!important}
+.bars i:nth-child(5){animation-delay:.24s!important}
+.bars i:nth-child(6){animation-delay:.3s!important}
+.bars i:nth-child(7){animation-delay:.36s!important}
+
+@keyframes fill{to{transform:scaleX(1)}}   /* feature tab countdown bar */
